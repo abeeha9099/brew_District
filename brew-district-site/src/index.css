@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Brew District design tokens
+   Palette from the brief. caramel-deep is a darker caramel used where
+   the reference uses its red accent: it carries cream text at 4.8:1.
+   oat sits between cream and sand, for the beige image wells.
+------------------------------------------------------------------- */
+@theme {
+  --color-espresso: #241812;
+  --color-espresso-soft: #2e2019;
+  --color-roast: #3a2a20;
+  --color-cream: #f2e9dc;
+  --color-paper: #f7f1e8;
+  --color-oat: #e8dcc8;
+  --color-caramel: #b98252;
+  --color-caramel-deep: #8c5b32;
+  --color-sand: #d5c3aa;
+
+  /* Heavy condensed display caps, like the reference headline */
+  --font-display: "Anton", "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  /* Condensed mixed case, for taglines, product names and the marquee */
+  --font-condensed: "Oswald Variable", "Arial Narrow", sans-serif;
+  /* Typewriter body copy and prices */
+  --font-mono: "Space Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /* Navigation and button labels */
+  --font-sans: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
+
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 48s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream font-sans text-espresso antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-caramel-deep text-cream;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    @apply select-none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-caramel-deep);
+    outline-offset: 3px;
+  }
+
+  .bg-espresso :focus-visible,
+  .bg-roast :focus-visible {
+    outline-color: var(--color-caramel);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Shared page gutter: about 72px at 1440px, like the reference */
+  .shell {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-[5vw] 2xl:px-18;
+  }
+
+  /* Display caps headline */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    line-height: 0.95;
+  }
+
+  /* Hero product position, fed by per product custom properties */
+  .hero-product {
+    left: 48%;
+    top: var(--top-sm);
+    width: var(--w-sm);
+    max-width: 21rem;
+  }
+  @media (min-width: 64rem) {
+    .hero-product {
+      left: 51.9%;
+      top: var(--top-lg);
+      width: var(--w-lg);
+      max-width: none;
+    }
+  }
+
+  /* Small mono label */
+  .label {
+    @apply font-mono text-[0.6875rem] tracking-[0.06em] uppercase;
+  }
+
+  /* Dotted leader between a menu item and its price */
+  .leader {
+    @apply mx-3 min-w-6 flex-1 translate-y-[-0.3em] border-b border-dotted border-current opacity-30;
+  }
+}
+
+@layer utilities {
+  .text-vertical {
+    writing-mode: vertical-rl;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

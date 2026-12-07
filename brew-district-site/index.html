@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Brew District | Specialty Coffee at Mall of Gujranwala | Website Concept</title>
+    <meta
+      name="description"
+      content="Brew District is a specialty coffee bar on the first floor of Mall of Gujranwala, Pakistan: hand brewed V60, ceremonial grade matcha and cinnamon buns baked in house. Open 8 AM to 1 AM."
+    />
+    <!-- Independent concept: keep it out of search results so it never competes with the café's own presence. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f2e9dc" />
+    <meta name="color-scheme" content="light" />
+
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="/images/cut-iced-americano-320.webp 320w, /images/cut-iced-americano-560.webp 560w, /images/cut-iced-americano-735.webp 735w"
+      imagesizes="(min-width: 1024px) 38vw, 70vw"
+      fetchpriority="high"
+    />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Brew District (concept)" />
+    <meta property="og:title" content="Brew District | What’s your brew?" />
+    <meta
+      property="og:description"
+      content="Specialty coffee, ceremonial grade matcha and desserts on the first floor of Mall of Gujranwala. An independent website concept."
+    />
+    <meta property="og:image" content="/images/cut-iced-americano-735.webp" />
+    <meta property="og:locale" content="en_PK" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        "name": "Brew District",
+        "servesCuisine": ["Coffee", "Matcha", "Desserts"],
+        "priceRange": "Rs 396 to Rs 1,316",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "D Block, 1st Floor, Mall of Gujranwala, Main G.T. Road",
+          "addressLocality": "Gujranwala",
+          "addressRegion": "Punjab",
+          "addressCountry": "PK"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 32.1098975, "longitude": 74.1989723 },
+        "sameAs": ["https://www.instagram.com/brew.district/"]
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p style="padding: 2rem; font-family: monospace">
+        Brew District, D Block, 1st Floor, Mall of Gujranwala, Main G.T. Road, Gujranwala. Open 8 AM to 1 AM.
+        Instagram: @brew.district
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
